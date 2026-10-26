@@ -7,4 +7,9 @@ from sklearn.metrics import accuracy_score
 from sklearn.preprocessing import StandardScaler
 
 
+df = pd.read_csv("heart_2020_cleaned.csv")
 
+features = ["HeartDisease", "BMI", "Smoking", "AlcoholDrinking", "Stroke", "Sex", "AgeCategory", "Diabetic", "PhysicalActivity", "SleepTime"]
+ny_df = df[features]
+
+ny_df.to_csv("endelig_version.csv", index=False)
