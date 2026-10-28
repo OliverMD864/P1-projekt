@@ -1,0 +1,56 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import ConfusionMatrixDisplay
+
+# 1. Indlæs data (ret stien til din egen fil)
+df = pd.read_csv("dataset_ny_version.csv")
+
+# 2. Vælg target og features
+target = "HeartDisease"
+numeric_columns = ["AgeCategory", "SleepTime", "BMI"]            # skal skaleres
+binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity"]  # er allerede 0/1
+
+X = df[numeric_columns + binary_columns]
+y = df[target]
+
+# 3. Del i træning (80 %) og test (20 %)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# 4. Skalér tallene, så de vejer ens i afstandsberegningen. 0/1-kolonnerne lades urørt
+preprocessor = ColumnTransformer([
+    ("numeric", StandardScaler(), numeric_columns),
+    ("binary", "passthrough", binary_columns)
+])
+
+# 5. kNN-model
+model = make_pipeline(
+    preprocessor,
+    KNeighborsClassifier(n_neighbors=515, n_jobs=-1)
+)
+model.fit(X_train, y_train)
+
+# 6. Forudsig med en LAVERE grænse end 50 %, så flere bliver markeret som syge.
+# Modellen giver en sandsynlighed for hjertesygdom. Er den over grænsen, gætter vi "Yes".
+# Lavere grænse = flere falsk positive, men færre falsk negative.
+GRAENSE = 0.08
+
+sandsynlighed = model.predict_proba(X_test)[:, 1]
+y_pred = (sandsynlighed >= GRAENSE).astype(int)
+
+ConfusionMatrixDisplay.from_predictions(
+    y_test, y_pred, labels=[0, 1],
+    display_labels=["No", "Yes"], cmap="Blues", colorbar=False
+)
+plt.title("Confusion matrix – kNN og HeartDisease")
+plt.xlabel("Forudsagt kategori")
+plt.ylabel("Faktisk kategori")
+plt.tight_layout()
+plt.savefig("confusion_matrix.png", dpi=300)
+plt.show()
