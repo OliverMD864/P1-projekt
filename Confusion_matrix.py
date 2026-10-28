@@ -13,7 +13,7 @@ df = pd.read_csv("dataset_ny_version.csv")
 # 2. Vælg target og features
 target = "HeartDisease"
 numeric_columns = ["AgeCategory", "SleepTime", "BMI"]            # skal skaleres
-binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity"]  # er allerede 0/1
+binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","Diabetic"]  # er allerede 0/1
 
 X = df[numeric_columns + binary_columns]
 y = df[target]

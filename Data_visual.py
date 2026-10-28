@@ -10,18 +10,37 @@ from sklearn.linear_model import LinearRegression
 
 dataset = pd.read_csv("endelig_version.csv")
 
-dataset["AgeCategory"] = dataset["AgeCategory"].replace(("80 or older", "70-74", "75-79", "40-44", "65-69", "55-59", "60-64", "30-34", "18-24", "35-39", "45-49", "25-29", "50-54"), ("80", "70", "75", "40", "65", "55", "60", "30", "18", "35", "45", "25", "50"))
+age_map = {
+    "18-24": 18, "25-29": 25, "30-34": 30, "35-39": 35, "40-44": 40,
+    "45-49": 45, "50-54": 50, "55-59": 55, "60-64": 60, "65-69": 65,
+    "70-74": 70, "75-79": 75, "80 or older": 80,
+}
+dataset["AgeCategory"] = dataset["AgeCategory"].map(age_map)
 
-dataset = dataset.replace({"Yes": 1, "No": 0})
+dataset["Diabetic"] = dataset["Diabetic"].map({
+    "No": 0,
+    "No, borderline diabetes": 0.5,
+    "Yes (during pregnancy)": 1,   # adjust if you want this treated differently
+    "Yes": 1,
+})
 
-dataset = dataset[["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "AgeCategory", "PhysicalActivity", "SleepTime", "BMI"]].astype(int)
+dataset["Sex"] = dataset["Sex"].map({"Male": 0, "Female": 1})
 
+yes_no_cols = ["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity"]
+for col in yes_no_cols:
+    dataset[col] = dataset[col].map({"No": 0, "Yes": 1})
+
+cols = ["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "AgeCategory",
+        "PhysicalActivity", "SleepTime", "BMI", "Diabetic", "Sex"]
+dataset = dataset[cols].astype(float)   # float, so Diabetic's 0.5 survives
+
+dataset.to_csv("Dataset_ny_version.csv", index=False)
 
 # dataset.to_csv("dataset_ny_version.csv", index=False)
 
 dataset.hist(bins=50, figsize=(20,15))
 plt.show()
-
+# min max skaling
 """ num_features = dataset.select_dtypes(include=[np.number]).columns
 scaler_minmax = MinMaxScaler()
 
