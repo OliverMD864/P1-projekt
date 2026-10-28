@@ -17,17 +17,16 @@ from sklearn.metrics import (
     accuracy_score,
     balanced_accuracy_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    recall_score,          
+    precision_score,       
+    f1_score,              
+    roc_auc_score  
 )
 
-# 1. Indlæs datasættet
-FILNAVN = "jeres_data.csv"  # RET FILNAVNET HER
-
 # Finder automatisk, om filen fx bruger komma eller semikolon
-df = pd.read_csv("/Users/frederikhyberspedersen/DAKI Kode/P1 - Projekt/2020/heart_2020_10_features.csv", sep=None, engine="python")
+df = pd.read_csv("dataset_ny_version.csv")
 
-# "Age Category" bliver til "AgeCategory" osv.
-df.columns = df.columns.str.replace(r"\s+", "", regex=True)
 
 # 2. Vælg målvariabel og de ønskede features
 target = "HeartDisease"
@@ -37,9 +36,7 @@ features = [
     "Smoking",
     "AlcoholDrinking",
     "Stroke",
-    "Sex",
     "AgeCategory",
-    "Diabetic",
     "PhysicalActivity",
     "SleepTime"
 ]
@@ -53,20 +50,6 @@ if missing:
 df = df[[target] + features].copy()
 df = df.dropna(subset=[target])
 
-# 3. Opdel features i tal og kategorier
-numeric_columns = ["BMI", "SleepTime"]
-categorical_columns = [
-    col for col in features if col not in numeric_columns
-]
-
-# Sørg for, at BMI og SleepTime læses som tal.
-# Accepterer også decimalkomma, fx "25,5".
-for col in numeric_columns:
-    df[col] = pd.to_numeric(
-        df[col].replace(",", ".", regex=True),
-        errors="raise"
-    )
-
 X = df[features]
 y = df[target]
 
@@ -79,27 +62,29 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
+train = X_train.copy()
+train[target] = y_train
+maj = train[train[target] == 0]
+mino = train[train[target] == 1]
+maj_down = maj.sample(n=len(mino) * 3, random_state=42)
+train_bal = pd.concat([maj_down, mino])
+X_train = train_bal[features]
+y_train = train_bal[target]
+
 # 5. Forbehandling af tal: udfyld manglende værdier og skalér
 numeric_pipeline = make_pipeline(
     SimpleImputer(strategy="median"),
     StandardScaler()
 )
 
-# Forbehandling af kategorier: udfyld og omkod til tal
-categorical_pipeline = make_pipeline(
-    SimpleImputer(strategy="most_frequent"),
-    OneHotEncoder(handle_unknown="ignore", sparse_output=False)
-)
-
 preprocessor = ColumnTransformer([
-    ("numeric", numeric_pipeline, numeric_columns),
-    ("categorical", categorical_pipeline, categorical_columns)
+    ("numeric", numeric_pipeline, features),
 ])
 
 # 6. Saml forbehandling og KNN i én model
 model = make_pipeline(
     preprocessor,
-    KNeighborsClassifier(n_neighbors=515, n_jobs=-1)
+    KNeighborsClassifier(n_neighbors=515, n_jobs=-1,weights="distance")
 )
 
 # Forbehandlingen lærer kun fra træningsdata
@@ -108,7 +93,17 @@ model.fit(X_train, y_train)
 
 # 7. Forudsig HeartDisease på testdata
 print("Beregner forudsigelser...")
-y_pred = model.predict(X_test)
+proba = model.predict_proba(X_test)[:,1]
+
+print("\nTærskelsøgning:")
+for t in [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5]:
+    pred = (proba >= t).astype(int)
+    print(f"{t:.2f}  recall={recall_score(y_test, pred):.2f}  "
+          f"precision={precision_score(y_test, pred, zero_division=0):.2f}  "
+          f"f1={f1_score(y_test, pred):.2f}")
+
+threshold = 0.3                                    # NY: ret efter søgningen
+y_pred = (proba >= threshold).astype(int)
 
 # Opret figuren
 fig, ax = plt.subplots(figsize=(7, 6))
@@ -117,7 +112,8 @@ fig, ax = plt.subplots(figsize=(7, 6))
 ConfusionMatrixDisplay.from_predictions(
     y_test,
     y_pred,
-    labels=["No", "Yes"],
+    labels=model.classes_,
+    display_labels=["No","Yes"],
     cmap="Blues",
     values_format="d",  # Vis antal som hele tal
     colorbar=False,
@@ -157,7 +153,7 @@ print(pd.DataFrame(
     index=pd.Index(labels, name="Faktisk"),
     columns=pd.Index(labels, name="Forudsagt")
 ))
-
+"""
 # 1. Vælg de ti kolonner
 kolonner = [
     "HeartDisease", "BMI", "Smoking", "AlcoholDrinking",
@@ -276,4 +272,4 @@ plt.ylim(0, 1.05)
 plt.legend(loc="lower right")
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
-plt.show()
+plt.show()"""
