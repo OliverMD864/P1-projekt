@@ -39,7 +39,7 @@ model.fit(X_train, y_train)
 # 6. Forudsig med en LAVERE grænse end 50 %, så flere bliver markeret som syge.
 # Modellen giver en sandsynlighed for hjertesygdom. Er den over grænsen, gætter vi "Yes".
 # Lavere grænse = flere falsk positive, men færre falsk negative.
-GRAENSE = 0.08
+GRAENSE = 0.09
 
 sandsynlighed = model.predict_proba(X_test)[:, 1]
 y_pred = (sandsynlighed >= GRAENSE).astype(int)
