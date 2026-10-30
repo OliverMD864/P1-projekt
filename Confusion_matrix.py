@@ -13,7 +13,7 @@ df = pd.read_csv("dataset_ny_version.csv")
 # 2. Vælg target og features
 target = "HeartDisease"
 numeric_columns = ["AgeCategory", "SleepTime", "BMI"]            # skal skaleres
-binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","Diabetic"]  # er allerede 0/1
+binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","Diabetic"]  # er allerede 0/1 så behøver ikke skallering 
 
 X = df[numeric_columns + binary_columns]
 y = df[target]
@@ -35,15 +35,17 @@ model = make_pipeline(
     KNeighborsClassifier(n_neighbors=515, n_jobs=-1)
 )
 model.fit(X_train, y_train)
-
-# 6. Forudsig med en LAVERE grænse end 50 %, så flere bliver markeret som syge.
-# Modellen giver en sandsynlighed for hjertesygdom. Er den over grænsen, gætter vi "Yes".
-# Lavere grænse = flere falsk positive, men færre falsk negative.
+"""
+6. sætter en LAVERE grænse end 50 %, så flere bliver markeret som syge.
+Modellen modellen indeholder langt flere raske patienter end syge så for at det er mere lige vægtet sætter vi procenter for at den sige yes lavere.
+Lavere grænse = flere falsk positive, men færre falsk negative."""
 GRAENSE = 0.09
 
 sandsynlighed = model.predict_proba(X_test)[:, 1]
 y_pred = (sandsynlighed >= GRAENSE).astype(int)
 
+#7. laver og gemmet et confusion matrix som beskriver vores KNN resultater,
+#eftersom vi ud fra procenten rigtig i KNN ikke kan se hvor meget af det er rigtigt gættede syge.
 ConfusionMatrixDisplay.from_predictions(
     y_test, y_pred, labels=[0, 1],
     display_labels=["No", "Yes"], cmap="Blues", colorbar=False
