@@ -7,7 +7,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import ConfusionMatrixDisplay
 
-# 1. Indlæs data (ret stien til din egen fil)
+# 1. Indlæs data 
 df = pd.read_csv("dataset_ny_version.csv")
 
 # 2. Vælg target og features
