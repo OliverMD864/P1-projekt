@@ -6,6 +6,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.metrics import f1_score
+from sklearn.metrics import accuracy_score
 
 # 1. Indlæs data 
 df = pd.read_csv("dataset_ny_version.csv")
@@ -50,9 +52,18 @@ ConfusionMatrixDisplay.from_predictions(
     y_test, y_pred, labels=[0, 1],
     display_labels=["No", "Yes"], cmap="Blues", colorbar=False
 )
+
 plt.title("Confusion matrix – kNN og HeartDisease")
 plt.xlabel("Forudsagt kategori")
 plt.ylabel("Faktisk kategori")
 plt.tight_layout()
 plt.savefig("confusion_matrix.png", dpi=300)
 plt.show()
+
+# udregner accuracy for KNN
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy:.2f}")
+
+# forudsiger og udskriver F1 score for modellen, som er et mål for hvor godt modellen klarer sig.
+score = f1_score(y_test, y_pred, average="weighted")
+print(f"F1 Score: {score:.2f}")
