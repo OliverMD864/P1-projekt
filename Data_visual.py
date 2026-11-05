@@ -14,7 +14,7 @@ Før vi kan gøre det skal dataen også laves om til int/floats som den også ge
 for sig selv.
 """
 
-dataset = pd.read_csv("endelig_version.csv")
+dataset = pd.read_csv("heart_2020_cleaned.csv")
 
 #laver et index over hvad vi vil ændre de given værdier til, så det kan blive til en float: 
 age_map = {
@@ -35,23 +35,43 @@ dataset["Diabetic"] = dataset["Diabetic"].map({
 #lave værdierne under featuren sex om så de kan blive til floats:
 dataset["Sex"] = dataset["Sex"].map({"Male": 0, "Female": 1})
 
+#ligesom ved sex vil vi ændre race til numerisk:
+dataset["Race"] = dataset["Race"].map({
+    "American Indian/Alaskan Native": 0,
+    "Asian": 1,
+    "Black": 2,
+    "Hispanic": 3,
+    "White": 4,
+    "Other": 5,
+})
+
+dataset["GenHealth"] = dataset["GenHealth"].map({
+    "Poor": 0,
+    "Fair": 1,
+    "Good": 2,
+    "Very good": 3,
+    "Excellent": 4,
+})
+
 #resten af vores features der ikke er numeriske indeholder bare yes og no så vi kan ændre dem alle på samme tid: 
-yes_no_cols = ["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity"]
+yes_no_cols = ["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","DiffWalking","Asthma","KidneyDisease", "SkinCancer"]
 for col in yes_no_cols:
     dataset[col] = dataset[col].map({"No": 0, "Yes": 1})
 
 #nu hvor de alle er blevet laver numerisk kan vi omdanne dem til float: 
 #bliver til float og ikke int fordi så er de ens med resten af datesettet som indeholder komma til og kan derfor ikke være int´s
-cols = ["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "AgeCategory",
-        "PhysicalActivity", "SleepTime", "BMI", "Diabetic", "Sex"]
+cols = ["HeartDisease", "Smoking", "AlcoholDrinking", "Stroke", "AgeCategory","MentalHealth",
+        "PhysicalActivity", "SleepTime", "BMI", "Diabetic", "Sex", "DiffWalking","PhysicalHealth",
+        "GenHealth", "Race", "KidneyDisease", "SkinCancer","Asthma"]
 dataset = dataset[cols].astype(float)   # float, so Diabetic's 0.5 survives
 
 #gemmer de omdannede features i et nyt dokument:
-dataset.to_csv("Dataset_ny_version.csv", index=False)
+dataset.to_csv("Dataset_ny_version_med_alle_features.csv", index=False)
 
+"""
 #viser alt vores data i modeller:
 dataset.hist(bins=50, figsize=(20,15))
-plt.show()
+plt.show()"""
 
 
 # min max skaling

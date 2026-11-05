@@ -9,16 +9,35 @@ from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.metrics import f1_score
 from sklearn.metrics import accuracy_score
 
+
 # 1. Indlæs data 
-df = pd.read_csv("dataset_ny_version.csv")
+df = pd.read_csv("dataset_ny_version_med_alle_features.csv")
 
 # 2. Vælg target og features
 target = "HeartDisease"
-numeric_columns = ["AgeCategory", "SleepTime", "BMI"]            # skal skaleres
-binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","Diabetic"]  # er allerede 0/1 så behøver ikke skallering 
+numeric_columns = ["AgeCategory", "SleepTime", "BMI", "GenHealth"]            # skal skaleres
+binary_columns = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","Diabetic", "DiffWalking"]  # er allerede 0/1 så behøver ikke skallering 
 
+"""
+SkinCancer
+Asthma
+Race
+MentalHealth
+GenHealth
+PhysicalHealth
+KidneyDisease
+DiffWalking
+"""
 X = df[numeric_columns + binary_columns]
 y = df[target]
+
+X.dropna(inplace=True)
+
+print(len(X), len(y))
+
+
+
+
 
 # 3. Del i træning (80 %) og test (20 %)
 X_train, X_test, y_train, y_test = train_test_split(
@@ -36,6 +55,7 @@ model = make_pipeline(
     preprocessor,
     KNeighborsClassifier(n_neighbors=515, n_jobs=-1)
 )
+
 model.fit(X_train, y_train)
 """
 6. sætter en LAVERE grænse end 50 %, så flere bliver markeret som syge.
