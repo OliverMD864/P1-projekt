@@ -65,5 +65,5 @@ accuracy = accuracy_score(y_test, y_pred)
 print(f"Accuracy: {accuracy:.2f}")
 
 # forudsiger og udskriver F1 score for modellen, som er et mål for hvor godt modellen klarer sig.
-score = f1_score(y_test, y_pred, average="weighted")
-print(f"F1 Score: {score:.2f}")
+score = f1_score(y_test, y_pred, average=None)
+print(f"F1 Score: {score}")
