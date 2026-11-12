@@ -8,6 +8,9 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.metrics import f1_score
 from sklearn.metrics import accuracy_score
+from sklearn.metrics import recall_score
+
+
 
 
 # 1. Indlæs data 
@@ -87,3 +90,6 @@ print(f"Accuracy: {accuracy:.2f}")
 # forudsiger og udskriver F1 score for modellen, som er et mål for hvor godt modellen klarer sig.
 score = f1_score(y_test, y_pred, average=None)
 print(f"F1 Score: {score}")
+
+recall = recall_score(y_test, y_pred, average=None)
+print (f"Recall: {recall}")
