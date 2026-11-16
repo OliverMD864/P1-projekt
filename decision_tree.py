@@ -3,7 +3,8 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
-
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import roc_curve, roc_auc_score
 
 '''
 _________________________________________________________________________
@@ -39,13 +40,44 @@ ______________________________________________________________________
 '''
 
 # Create a Decision Tree Classifier
-decision_tree_classifier = DecisionTreeClassifier(min_samples_leaf=3)
+decision_tree_classifier = DecisionTreeClassifier(
+    min_samples_leaf=14, 
+    splitter="random",
+    min_samples_split=8
+    )
 
 # Fit the Decsision Tree Classifier to the training data
 decision_tree_classifier.fit(X_train,y_train)
 
 # Make predictions on the test set
 y_pred = decision_tree_classifier.predict(X_test)
+
+# # Beregn ROC-kurve og AUC
+y_score = decision_tree_classifier.predict_proba(X_test)[:, 1]
+fpr, tpr, thresholds = roc_curve(y_test, y_score)
+auc = roc_auc_score(y_test, y_score)
+
+print(f"AUC: {auc:.3f}")
+
+
+# Make predictions on the test set
+'''
+model = DecisionTreeClassifier()
+best = GridSearchCV(
+    estimator=model,
+    param_grid={"min_samples_leaf": list(range(3, 15)),
+                "splitter": ("best","random"), 
+                "min_samples_split": list(range(2, 10)),
+                "max_depth": list(range(0,7))
+                },
+    n_jobs=-1,
+)
+
+best.fit(X_train, y_train)
+y_pred = best.predict(X_test)
+
+print(best.best_params_)
+'''
 
 '''
 ______________________________________________________________________
@@ -76,3 +108,15 @@ print(f"accuracy of Decision tree: {accuracy * 100:.2f}%")
 # forudsiger og udskriver F1 score for modellen, som er et mål for hvor godt modellen klarer sig.
 score = f1_score(y_test, y_pred, average=None)
 print(f"F1 Score: {score}")
+
+
+# Plot kurven
+plt.plot(fpr, tpr, label=f"Decision Tree (AUC = {auc:.3f})")
+plt.plot([0, 1], [0, 1], "k--", label="Tilfældig model")
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("ROC-kurve")
+plt.legend(loc="lower right")
+plt.grid(True)
+plt.show()
+
