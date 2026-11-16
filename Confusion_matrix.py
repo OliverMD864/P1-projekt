@@ -9,6 +9,8 @@ from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.metrics import f1_score
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import recall_score
+from sklearn import svm, datasets
+from sklearn.model_selection import GridSearchCV
 
 
 
@@ -53,13 +55,20 @@ preprocessor = ColumnTransformer([
     ("binary", "passthrough", binary_columns)
 ])
 
+n=515
 # 5. kNN-model
 model = make_pipeline(
     preprocessor,
-    KNeighborsClassifier(n_neighbors=515, n_jobs=-1)
+    KNeighborsClassifier(n_neighbors=n, n_jobs=-1)
 )
 
 model.fit(X_train, y_train)
+
+
+
+
+
+
 """
 6. sætter en LAVERE grænse end 50 %, så flere bliver markeret som syge.
 Modellen modellen indeholder langt flere raske patienter end syge så for at det er mere lige vægtet sætter vi procenter for at den sige yes lavere.
@@ -68,6 +77,15 @@ GRAENSE = 0.09
 
 sandsynlighed = model.predict_proba(X_test)[:, 1]
 y_pred = (sandsynlighed >= GRAENSE).astype(int)
+"""
+Best = GridSearchCV(
+    estimator=KNeighborsClassifier(),
+    param_grid={
+        'n_neighbors': list(range(300,450, 5)),},
+    n_jobs=-1
+)
+
+print("Best parameters found: ", Best.fit(X_train, y_train).best_params_)"""
 
 #7. laver og gemmet et confusion matrix som beskriver vores KNN resultater,
 #eftersom vi ud fra procenten rigtig i KNN ikke kan se hvor meget af det er rigtigt gættede syge.
@@ -76,7 +94,7 @@ ConfusionMatrixDisplay.from_predictions(
     display_labels=["No", "Yes"], cmap="Blues", colorbar=False
 )
 
-plt.title("Confusion matrix – kNN og HeartDisease")
+plt.title(f"Confusion matrix k = {n} – kNN  og HeartDisease")
 plt.xlabel("Forudsagt kategori")
 plt.ylabel("Faktisk kategori")
 plt.tight_layout()
@@ -93,3 +111,5 @@ print(f"F1 Score: {score}")
 
 recall = recall_score(y_test, y_pred, average=None)
 print (f"Recall: {recall}")
+
+
