@@ -82,7 +82,7 @@ print(best.best_params_)
 '''
 ______________________________________________________________________
 
-        ||| CONFUSION MATRIX OVER DECISION TREE CLASSIFIER ||| 
+ ||| CONFUSION MATRIX OVER DECISION TREE CLASSIFIER og Roc kurve ||| 
 ______________________________________________________________________
 
 '''
