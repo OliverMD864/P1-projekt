@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import GridSearchCV
@@ -109,6 +109,11 @@ print(f"accuracy of Decision tree: {accuracy * 100:.2f}%")
 score = f1_score(y_test, y_pred, average=None)
 print(f"F1 Score: {score}")
 
+# giver modellens recall og presision score og printer dem
+precision = precision_score(y_test, y_pred, zero_division=0)
+recall = recall_score(y_test, y_pred, zero_division=0)
+print(f"Precision: {precision:.3f}")
+print(f"Recall:    {recall:.3f}")
 
 # Plot kurven
 plt.plot(fpr, tpr, label=f"Decision Tree (AUC = {auc:.3f})")
