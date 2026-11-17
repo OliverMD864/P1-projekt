@@ -122,7 +122,7 @@ print("Test ROC-AUC:", roc_auc_score(y_test, y_proba))   # uændret af tærsklen
 # 9. Hyperparameter-tuning (valgfrit)
 # ------------------------------------------------------------------
 from sklearn.model_selection import RandomizedSearchCV
-
+"""
 param_dist = {
     "clf__n_estimators": [100, 200, 300, 500],
     "clf__max_depth": [2, 3, 4, 5],
@@ -137,13 +137,13 @@ search = RandomizedSearchCV(
 search.fit(X_train, y_train)
 print("Bedste parametre:", search.best_params_)
 print("Bedste CV AUC:", search.best_score_)
-
+"""
 # ------------------------------------------------------------------
 # 10. Feature importance og SHAP
 # ------------------------------------------------------------------
 import matplotlib.pyplot as plt
 
-"""
+
 feature_names = numeric_cols + binary_cols      # samme rækkefølge som ColumnTransformer
 importances = pipe.named_steps["clf"].feature_importances_
 pd.Series(importances, index=feature_names).sort_values().plot.barh()
@@ -156,15 +156,17 @@ plt.show()
 Best = GridSearchCV(
     estimator=XGBClassifier(),
     param_grid={
-        'n_estimators': [1, 2, 3, 4, 5],
-        'learning_rate': list(np.arange(0.03, 1.0, 0.03)),
+        'n_estimators': list(range(100, 300, 50)),
+        'learning_rate': list(np.arange(0.03, 1.2, 0.03)),
         'max_depth': list(range(1, 6)),
         'subsample': [0.5, 1.0, 1.5],
-        'colsample_bytree': list(np.arange(0.009, 0.01, 0.02)),
-        'min_child_weight': list(range(0.08, 0.09, 1.0)),
+        'colsample_bytree': list(np.arange(0.06, 0.1, 0.02)),
+        'min_child_weight': (1, 3, 5),
         'reg_lambda': list(np.arange(0.5, 3.0, 0.5)),
     },
-    n_jobs=-1
+    n_jobs=-1,
+    scoring="recall",
+
 )
 
 
@@ -177,7 +179,7 @@ print("Best parameters found: ", Best.fit(X_train, y_train).best_params_)
 # shap_values = explainer.shap_values(X_test_t)
 # shap.summary_plot(shap_values, X_test_t, feature_names=feature_names)
 
-
+"""
 estimator = 5
 learning_rate = 0.06
 max_depth = 3

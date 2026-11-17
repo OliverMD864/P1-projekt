@@ -55,7 +55,7 @@ preprocessor = ColumnTransformer([
     ("binary", "passthrough", binary_columns)
 ])
 
-n=515
+n=400
 # 5. kNN-model
 model = make_pipeline(
     preprocessor,
@@ -81,12 +81,13 @@ y_pred = (sandsynlighed >= GRAENSE).astype(int)
 Best = GridSearchCV(
     estimator=KNeighborsClassifier(),
     param_grid={
-        'n_neighbors': list(range(300,450, 5)),},
-    n_jobs=-1
+        'n_neighbors': list(range(5,150, 5)),},
+    n_jobs=-1,
+    scoring="recall"
 )
 
-print("Best parameters found: ", Best.fit(X_train, y_train).best_params_)"""
-
+print("Best parameters found: ", Best.fit(X_train, y_train).best_params_)
+"""
 #7. laver og gemmet et confusion matrix som beskriver vores KNN resultater,
 #eftersom vi ud fra procenten rigtig i KNN ikke kan se hvor meget af det er rigtigt gættede syge.
 ConfusionMatrixDisplay.from_predictions(
@@ -98,7 +99,7 @@ plt.title(f"Confusion matrix k = {n} – kNN  og HeartDisease")
 plt.xlabel("Forudsagt kategori")
 plt.ylabel("Faktisk kategori")
 plt.tight_layout()
-plt.savefig("confusion_matrix.png", dpi=300)
+#plt.savefig("confusion_matrix.png", dpi=300)
 plt.show()
 
 # udregner accuracy for KNN
