@@ -1,0 +1,111 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import roc_curve, roc_auc_score
+
+def Decision_tree():
+    '''
+    _________________________________________________________________________
+    
+                     ||| DATASET OG VLAG AF FEATURS
+    _________________________________________________________________________
+
+    '''
+
+    # 1. Indlæs data 
+    df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")
+
+    # 2. Vælg target og features
+    target = "HeartDisease"
+    numeric_columns = ["AgeCategory", "SleepTime", 
+    "BMI", "GenHealth", "Race", "MentalHealth"]     # skal skaleres
+
+    binary_columns = ["Smoking", "AlcoholDrinking", 
+    "Stroke", "PhysicalActivity","Sex","Diabetic", 
+    "DiffWalking", "Asthma", "KidneyDisease", 
+    "SkinCancer"]  # er allerede 0/1 så behøver ikke skallering 
+
+    X = df[numeric_columns + binary_columns]
+    y = df[target]
+
+    X.dropna(inplace=True)
+
+    # split the dataset into training and testing sets
+    X_train, X_test, y_train, y_test = train_test_split(X,y, test_size=0.3, random_state=42)
+
+    '''
+    ______________________________________________________________________
+
+                    ||| DECISION TREE CLASSIFIER |||
+    ______________________________________________________________________
+
+    '''
+
+    # Create a Decision Tree Classifier
+    decision_tree_classifier = DecisionTreeClassifier(
+         class_weight="balanced",   
+        max_depth=5,
+        min_samples_leaf=20,
+        min_samples_split=40,
+        criterion="gini",
+        ccp_alpha=0.001,
+        )
+
+    # Fit the Decsision Tree Classifier to the training data
+    decision_tree_classifier.fit(X_train,y_train)
+
+    # Make predictions on the test set
+    y_pred = decision_tree_classifier.predict(X_test)
+
+    # # Beregn ROC-kurve og AUC
+    y_score = decision_tree_classifier.predict_proba(X_test)[:, 1]
+    fpr, tpr, thresholds = roc_curve(y_test, y_score)
+    
+    '''
+    ______________________________________________________________________
+
+                          ||| VARIABLER  |||
+    ______________________________________________________________________
+
+    '''
+    
+    auc = roc_auc_score(y_test, y_score)
+    accuracy = accuracy_score(y_test, y_pred)
+    score = f1_score(y_test, y_pred, pos_label=1)
+    recall = recall_score(y_test, y_pred, pos_label=1)
+
+    return(auc,y_pred,y_test,accuracy,score,recall)
+
+
+def Tree_model():
+
+    Decision_Tree = Decision_tree()
+
+    auc = Decision_Tree[0]
+    y_pred = Decision_Tree[1]
+    y_test = Decision_Tree[2]
+    accuracy = Decision_Tree[3]
+    score = Decision_Tree[4]
+    recall = Decision_Tree[5]
+
+    ConfusionMatrixDisplay.from_predictions(
+        y_test, y_pred, labels=[0, 1],
+        display_labels=["No", "Yes"], cmap="Blues", colorbar=False
+        )
+    
+    plt.title(f"Confusion matrix  – Decision tree classifier  og HeartDisease\n"
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+    
+    
+    plt.xlabel("Forudsagt kategori")
+    plt.ylabel("Faktisk kategori")
+    plt.tight_layout()
+    plt.savefig(r"Rent_kode/Resultater/Nr2_confusion_matrix_DT.png", dpi=300)
+    plt.show()
+
+
+if __name__=="__main__": 
+    Tree_model()

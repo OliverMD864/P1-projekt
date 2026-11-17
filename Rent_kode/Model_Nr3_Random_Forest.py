@@ -1,0 +1,79 @@
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+from sklearn.metrics import roc_curve, roc_auc_score
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
+
+
+def randomForest():
+    #Read data
+    df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")
+
+    #Definérer data
+    X = df.drop(columns=["HeartDisease"]).values
+    y = df["HeartDisease"].values
+
+    # Split data into training and test
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+    #Create random forest classifier
+    clfier = RandomForestClassifier(
+        n_estimators=200, 
+
+        min_samples_leaf=5, 
+        min_samples_split=10,
+        max_features="sqrt",
+        random_state=42, 
+        n_jobs=-1, 
+        class_weight="balanced")
+
+    #Fit the classifier to training data
+    clfier.fit(X_train, y_train)
+
+    # 4. Lav forudsigelser
+    y_pred = clfier.predict(X_test)
+    y_pred_proba = clfier.predict_proba(X_test)[:, 1] 
+
+
+    auc = roc_auc_score(y_test, y_pred_proba)
+    accuracy = accuracy_score(y_test, y_pred)
+    score = f1_score(y_test, y_pred, pos_label=1)
+    recall = recall_score(y_test, y_pred, pos_label=1)
+
+    return(auc,y_pred,y_test,accuracy,score,recall)
+
+
+
+def RFmodel():
+
+    RF = randomForest()
+
+    auc = RF[0]
+    y_pred = RF[1]
+    y_test = RF[2]
+    accuracy = RF[3]
+    score = RF[4]
+    recall = RF[5]
+    
+    ConfusionMatrixDisplay.from_predictions(
+        y_test, y_pred, labels=[0, 1],
+        display_labels=["No", "Yes"], cmap="Blues", colorbar=False
+        )
+    
+    plt.title(f"Confusion matrix  –  Random Forest classifier  og HeartDisease\n"
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+    
+    
+    plt.xlabel("Forudsagt kategori")
+    plt.ylabel("Faktisk kategori")
+    plt.tight_layout()
+    plt.savefig(r"Rent_kode/Resultater/Nr3_confusion_matrix_RF.png", dpi=300)
+    plt.show()
+
+
+
+if __name__=="__main__": 
+    RFmodel()
