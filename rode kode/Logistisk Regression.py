@@ -39,13 +39,13 @@ CV_FOLDS = 3
 BETA = 2
 
 # Hyperparametre, der afprøves:
-C_VALUES = 0.01
+C_VALUES = [0.01]
 #[0.001, 0.01, 0.1, 1.0]
 
 # 0.0 = L2
 # 0.25, 0.5, 0.75 = Elastic Net
 # 1.0 = L1
-L1_RATIOS = 0.0
+L1_RATIOS = [0.0]
 #[0.0, 0.25, 0.5, 0.75, 1.0]
 
 CLASS_WEIGHTS = [
