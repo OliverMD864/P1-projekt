@@ -5,7 +5,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
 from sklearn.metrics import f1_score, precision_score
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import recall_score
@@ -70,12 +70,11 @@ def KNN(k):
     precision = precision_score(y_test, y_pred)
 
 
-    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train,precision)
+    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train,precision,X_test)
 
 
 def model(k): 
-
-    kNN=KNN(k)
+    kNN = KNN(k)
 
     auc = kNN[2]
     y_pred = kNN[0]
@@ -85,24 +84,46 @@ def model(k):
     recall = kNN[5]
     precision = kNN[9]
 
+    model = kNN[6]
+    X_test = kNN[10]
 
-    #7. laver og gemmet et confusion matrix som beskriver vores KNN resultater,
-    #eftersom vi ud fra procenten rigtig i KNN ikke kan se hvor meget af det er rigtigt gættede syge.
+    y_proba = model.predict_proba(X_test)[:, 1]
+
+
+    fig, (ax_cm, ax_roc) = plt.subplots(1, 2, figsize=(13, 6))
+
     ConfusionMatrixDisplay.from_predictions(
         y_test, y_pred, labels=[0, 1],
-        display_labels=["No", "Yes"], cmap="Blues", colorbar=False
+        display_labels=["No", "Yes"], cmap="Blues", colorbar=False,
+        ax = ax_cm
+        )
+
+    ax_cm.set_title("Confusion matrix")
+    ax_cm.set_xlabel("Forudsagt kategori")
+    ax_cm.set_ylabel("Faktisk kategori")
+
+    # Højre: ROC-kurve
+    RocCurveDisplay.from_predictions(
+    y_test, y_proba,
+    name="KNN Classifier",
+    ax=ax_roc)
+
+    ax_roc.plot([0, 1], [0, 1], linestyle="--", color="grey", label="Tilfældig gæt")
+    ax_roc.set_title(f"ROC-kurve (AUC: {auc:.1%})")
+    ax_roc.set_xlabel("Falsk positiv rate")
+    ax_roc.set_ylabel("Sand positiv rate")
+    ax_roc.legend(loc="lower right")
+
+    fig.suptitle(
+        f"KNN classifier og HeartDisease\n"
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Precision: {precision:.1%} | "
+        f"Recall: {recall:.1%} | ROC AUC: {auc:.1%}"
     )
 
-    plt.title(f"Confusion matrix k = {k} – kNN  og HeartDisease\n"
-        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
-
-
-    plt.xlabel("Forudsagt kategori")
-    plt.ylabel("Faktisk kategori")
     plt.tight_layout()
     plt.savefig(r"Rent_kode/Resultater/Nr1_confusion_matrix_KNN.png", dpi=300)
     plt.show()
 
 
 if __name__=="__main__":
-    model(400)
+    model(415)

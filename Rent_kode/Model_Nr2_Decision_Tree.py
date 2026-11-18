@@ -1,8 +1,8 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import DecisionTreeClassifier 
 from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import roc_curve, roc_auc_score
 
@@ -79,7 +79,7 @@ def Decision_tree():
     precision = precision_score(y_test, y_pred)
 
 
-    return(y_pred,y_test,auc,accuracy,score,recall,decision_tree_classifier,X_train,y_train,precision)
+    return(y_pred,y_test,auc,accuracy,score,recall,decision_tree_classifier,X_train,y_train,precision,X_test)
 
 
 def Tree_model():
@@ -94,18 +94,41 @@ def Tree_model():
     recall = Decision_Tree[5]
     precision = Decision_Tree[9]
 
+    model = Decision_Tree[6]
+    X_test = Decision_Tree[10]
+
+    y_proba = model.predict_proba(X_test)[:, 1]
+
+    fig, (ax_cm, ax_roc) = plt.subplots(1, 2, figsize=(13, 6))
 
     ConfusionMatrixDisplay.from_predictions(
         y_test, y_pred, labels=[0, 1],
-        display_labels=["No", "Yes"], cmap="Blues", colorbar=False
+        display_labels=["No", "Yes"], cmap="Blues", colorbar=False,
+        ax = ax_cm
         )
-    
-    plt.title(f"Confusion matrix  – Decision tree classifier  og HeartDisease\n"
-        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
-    
-    
-    plt.xlabel("Forudsagt kategori")
-    plt.ylabel("Faktisk kategori")
+
+    ax_cm.set_title("Confusion matrix")
+    ax_cm.set_xlabel("Forudsagt kategori")
+    ax_cm.set_ylabel("Faktisk kategori")
+
+    # Højre: ROC-kurve
+    RocCurveDisplay.from_predictions(
+    y_test, y_proba,
+    name="Decision tree",
+    ax=ax_roc)
+
+    ax_roc.plot([0, 1], [0, 1], linestyle="--", color="grey", label="Tilfældig gæt")
+    ax_roc.set_title(f"ROC-kurve (AUC: {auc:.1%})")
+    ax_roc.set_xlabel("Falsk positiv rate")
+    ax_roc.set_ylabel("Sand positiv rate")
+    ax_roc.legend(loc="lower right")
+
+    fig.suptitle(
+        f"Decision tree classifier og HeartDisease\n"
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Precision: {precision:.1%} | "
+        f"Recall: {recall:.1%} | ROC AUC: {auc:.1%}"
+    )
+
     plt.tight_layout()
     plt.savefig(r"Rent_kode/Resultater/Nr2_confusion_matrix_DT.png", dpi=300)
     plt.show()
