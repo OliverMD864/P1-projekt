@@ -46,7 +46,7 @@ def Decision_tree():
 
     # Create a Decision Tree Classifier
     decision_tree_classifier = DecisionTreeClassifier(
-         class_weight="balanced",   
+        class_weight="balanced",   
         max_depth=5,
         min_samples_leaf=20,
         min_samples_split=40,
@@ -77,16 +77,16 @@ def Decision_tree():
     score = f1_score(y_test, y_pred, pos_label=1)
     recall = recall_score(y_test, y_pred, pos_label=1)
 
-    return(auc,y_pred,y_test,accuracy,score,recall)
+    return(y_pred,y_test,auc,accuracy,score,recall,decision_tree_classifier,X_train,y_train)
 
 
 def Tree_model():
 
     Decision_Tree = Decision_tree()
 
-    auc = Decision_Tree[0]
-    y_pred = Decision_Tree[1]
-    y_test = Decision_Tree[2]
+    auc = Decision_Tree[2]
+    y_pred = Decision_Tree[0]
+    y_test = Decision_Tree[1]
     accuracy = Decision_Tree[3]
     score = Decision_Tree[4]
     recall = Decision_Tree[5]

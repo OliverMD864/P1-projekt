@@ -57,7 +57,7 @@ def XGBoost():
         colsample_bytree=0.8,
         min_child_weight=1,
         scale_pos_weight=neg / pos,
-        eval_metric="rucpr",
+        eval_metric="aucpr",
         random_state=42,
         n_jobs=-1,
         # scale_pos_weight=(y_train == 0).sum() / (y_train == 1).sum(),  # ved ubalance
@@ -79,15 +79,15 @@ def XGBoost():
     score = f1_score(y_test, y_pred, pos_label=1)
     recall = recall_score(y_test, y_pred, pos_label=1)
 
-    return(auc,y_pred,y_test,accuracy,score,recall)
+    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train)
 
 
 def XGBmodel():
     XGB = XGBoost()
 
-    auc = XGB[0]
-    y_pred = XGB[1]
-    y_test = XGB[2]
+    auc = XGB[2]
+    y_pred = XGB[0]
+    y_test = XGB[1]
     accuracy = XGB[3]
     score = XGB[4]
     recall = XGB[5]
@@ -97,7 +97,7 @@ def XGBmodel():
         display_labels=["No", "Yes"], cmap="Blues", colorbar=False
         )
     
-    plt.title(f"Confusion matrix  – Decision tree classifier  og HeartDisease\n"
+    plt.title(f"Confusion matrix  – XGBoost  og HeartDisease\n"
         f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
     
     

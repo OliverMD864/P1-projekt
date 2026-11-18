@@ -67,19 +67,19 @@ def KNN(k):
     recall = recall_score(y_test, y_pred, pos_label=1)
     score = f1_score(y_test, y_pred, pos_label=1)
     accuracy = accuracy_score(y_test, y_pred)
-    return (recall,score,accuracy,y_test,y_pred,auc)
+    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train)
 
 
 def model(k): 
 
     kNN=KNN(k)
 
-    recall = kNN[0]
-    score = kNN[1]
-    accuracy = kNN[2]
-    y_test = kNN[3]
-    y_pred = kNN[4]
-    auc = kNN[5]
+    auc = kNN[2]
+    y_pred = kNN[0]
+    y_test = kNN[1]
+    accuracy = kNN[3]
+    score = kNN[4]
+    recall = kNN[5]
 
     #7. laver og gemmet et confusion matrix som beskriver vores KNN resultater,
     #eftersom vi ud fra procenten rigtig i KNN ikke kan se hvor meget af det er rigtigt gættede syge.

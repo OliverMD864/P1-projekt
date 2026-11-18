@@ -43,17 +43,16 @@ def randomForest():
     score = f1_score(y_test, y_pred, pos_label=1)
     recall = recall_score(y_test, y_pred, pos_label=1)
 
-    return(auc,y_pred,y_test,accuracy,score,recall)
-
+    return(y_pred,y_test,auc,accuracy,score,recall,clfier,X_train,y_train)
 
 
 def RFmodel():
 
     RF = randomForest()
 
-    auc = RF[0]
-    y_pred = RF[1]
-    y_test = RF[2]
+    auc = RF[2]
+    y_pred = RF[0]
+    y_test = RF[1]
     accuracy = RF[3]
     score = RF[4]
     recall = RF[5]
@@ -72,7 +71,6 @@ def RFmodel():
     plt.tight_layout()
     plt.savefig(r"Rent_kode/Resultater/Nr3_confusion_matrix_RF.png", dpi=300)
     plt.show()
-
 
 
 if __name__=="__main__": 
