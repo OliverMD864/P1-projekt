@@ -1,0 +1,87 @@
+from pathlib import Path
+from sklearn.metrics import roc_curve, roc_auc_score
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+def Logistisk():
+    # Indstillinger 
+    C = 0.01
+    CLASS_WEIGHT = "balanced"
+    L1_RATIO = 0.0          # L2-regularisering
+    SOLVER = "saga"
+    MAX_ITER = 2000
+    RANDOM_STATE = 42
+    TEST_SIZE = 0.3
+    THRESHOLD = 0.5054
+
+    FEATURES = [
+        "Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity",
+        "Sex", "Diabetic", "DiffWalking", "AgeCategory",
+        "SleepTime", "BMI", "GenHealth",
+    ]
+    
+    df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")
+    X = df[FEATURES]
+    y = df["HeartDisease"]
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=TEST_SIZE, stratify=y, random_state=RANDOM_STATE)
+    # Skaleringen lærer kun fra træningsdata.
+    model = make_pipeline(
+        StandardScaler(),
+        LogisticRegression(
+            C=C, class_weight=CLASS_WEIGHT, l1_ratio=L1_RATIO,
+            solver=SOLVER, max_iter=MAX_ITER, random_state=RANDOM_STATE,
+        ),
+    )
+    model.fit(X_train, y_train)
+
+    probabilities = model.predict_proba(X_test)[:, 1]
+    predictions = (probabilities >= THRESHOLD).astype(int)
+
+    sandsynlighed = model.predict_proba(X_test)[:, 1]
+    y_pred = (sandsynlighed >= THRESHOLD).astype(int)
+
+    
+    auc = roc_auc_score(y_test, sandsynlighed)
+    recall = recall_score(y_test, y_pred, pos_label=1)
+    score = f1_score(y_test, y_pred, pos_label=1)
+    accuracy = accuracy_score(y_test, y_pred)
+    
+    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train)
+
+
+def modelLR():
+    LR = Logistisk()
+
+    auc = LR[2]
+    y_pred = LR[0]
+    y_test = LR[1]
+    accuracy = LR[3]
+    score = LR[4]
+    recall = LR[5]
+
+    ConfusionMatrixDisplay.from_predictions(
+        y_test, y_pred, labels=[0, 1],
+        display_labels=["No", "Yes"], cmap="Blues", colorbar=False
+        )
+    
+    plt.title(f"Confusion matrix  –  Logistisk Regration  og HeartDisease\n"
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+    
+    
+    plt.xlabel("Forudsagt kategori")
+    plt.ylabel("Faktisk kategori")
+    plt.tight_layout()
+    plt.savefig(r"Rent_kode/Resultater/Nr4_confusion_matrix_LG.png", dpi=300)
+    plt.show()
+
+
+
+if __name__=="__main__":
+    modelLR()

@@ -8,7 +8,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-# Indstillinger — bedste kombination fra den tidligere søgning.
+# Indstillinger 
 C = 0.01
 CLASS_WEIGHT = "balanced"
 L1_RATIO = 0.0                 # L2-regularisering
@@ -70,5 +70,3 @@ plt.ylabel("Faktisk klasse")
 plt.tight_layout()
 plt.show()
 
-
-#/opt/miniconda3/bin/python "/Users/frederikhyberspedersen/DAKI Kode/P1 - Projekt/Logistisk Regression.py"
