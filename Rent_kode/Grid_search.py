@@ -57,6 +57,12 @@ n_jobs
 class_weight
 
 Logoristisk Regration: 
+C 
+CLASS_WEIGHT 
+L1_RATIO     
+SOLVER 
+MAX_ITER
+THRESHOLD 
 
 
 XGBoost: (clf__)
