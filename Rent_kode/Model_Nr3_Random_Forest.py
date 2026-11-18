@@ -42,8 +42,9 @@ def randomForest():
     accuracy = accuracy_score(y_test, y_pred)
     score = f1_score(y_test, y_pred, pos_label=1)
     recall = recall_score(y_test, y_pred, pos_label=1)
+    precision = precision_score(y_test, y_pred)
 
-    return(y_pred,y_test,auc,accuracy,score,recall,clfier,X_train,y_train)
+    return(y_pred,y_test,auc,accuracy,score,recall,clfier,X_train,y_train,precision)
 
 
 def RFmodel():
@@ -56,6 +57,8 @@ def RFmodel():
     accuracy = RF[3]
     score = RF[4]
     recall = RF[5]
+    precision = RF[9]
+
     
     ConfusionMatrixDisplay.from_predictions(
         y_test, y_pred, labels=[0, 1],
@@ -63,7 +66,7 @@ def RFmodel():
         )
     
     plt.title(f"Confusion matrix  –  Random Forest classifier  og HeartDisease\n"
-        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
     
     
     plt.xlabel("Forudsagt kategori")

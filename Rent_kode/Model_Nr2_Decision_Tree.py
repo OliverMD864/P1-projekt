@@ -76,8 +76,10 @@ def Decision_tree():
     accuracy = accuracy_score(y_test, y_pred)
     score = f1_score(y_test, y_pred, pos_label=1)
     recall = recall_score(y_test, y_pred, pos_label=1)
+    precision = precision_score(y_test, y_pred)
 
-    return(y_pred,y_test,auc,accuracy,score,recall,decision_tree_classifier,X_train,y_train)
+
+    return(y_pred,y_test,auc,accuracy,score,recall,decision_tree_classifier,X_train,y_train,precision)
 
 
 def Tree_model():
@@ -90,6 +92,8 @@ def Tree_model():
     accuracy = Decision_Tree[3]
     score = Decision_Tree[4]
     recall = Decision_Tree[5]
+    precision = Decision_Tree[9]
+
 
     ConfusionMatrixDisplay.from_predictions(
         y_test, y_pred, labels=[0, 1],
@@ -97,7 +101,7 @@ def Tree_model():
         )
     
     plt.title(f"Confusion matrix  – Decision tree classifier  og HeartDisease\n"
-        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
     
     
     plt.xlabel("Forudsagt kategori")

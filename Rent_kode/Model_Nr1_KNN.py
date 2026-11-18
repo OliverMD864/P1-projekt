@@ -6,7 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import ConfusionMatrixDisplay
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, precision_score
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import recall_score
 from sklearn.metrics import roc_auc_score
@@ -67,7 +67,10 @@ def KNN(k):
     recall = recall_score(y_test, y_pred, pos_label=1)
     score = f1_score(y_test, y_pred, pos_label=1)
     accuracy = accuracy_score(y_test, y_pred)
-    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train)
+    precision = precision_score(y_test, y_pred)
+
+
+    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train,precision)
 
 
 def model(k): 
@@ -80,6 +83,8 @@ def model(k):
     accuracy = kNN[3]
     score = kNN[4]
     recall = kNN[5]
+    precision = kNN[9]
+
 
     #7. laver og gemmet et confusion matrix som beskriver vores KNN resultater,
     #eftersom vi ud fra procenten rigtig i KNN ikke kan se hvor meget af det er rigtigt gættede syge.
@@ -89,7 +94,7 @@ def model(k):
     )
 
     plt.title(f"Confusion matrix k = {k} – kNN  og HeartDisease\n"
-        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
 
 
     plt.xlabel("Forudsagt kategori")

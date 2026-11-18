@@ -78,8 +78,9 @@ def XGBoost():
     accuracy = accuracy_score(y_test, y_pred)
     score = f1_score(y_test, y_pred, pos_label=1)
     recall = recall_score(y_test, y_pred, pos_label=1)
+    precision = precision_score(y_test, y_pred)
 
-    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train)
+    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train,precision)
 
 
 def XGBmodel():
@@ -91,6 +92,7 @@ def XGBmodel():
     accuracy = XGB[3]
     score = XGB[4]
     recall = XGB[5]
+    precision = XGB[9]
 
     ConfusionMatrixDisplay.from_predictions(
         y_test, y_pred, labels=[0, 1],
@@ -98,7 +100,7 @@ def XGBmodel():
         )
     
     plt.title(f"Confusion matrix  – XGBoost  og HeartDisease\n"
-        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
+        f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} | Recall: {recall:.1%} | Roc: {auc:.1%}")
     
     
     plt.xlabel("Forudsagt kategori")
