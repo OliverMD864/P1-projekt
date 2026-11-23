@@ -6,6 +6,7 @@ from Model_Nr1_KNN import KNN
 from Model_Nr2_Decision_Tree import Decision_tree
 from Model_Nr3_Random_Forest import randomForest
 from Model_Nr5_XGBoost import XGBoost
+from Model_Nr4_Logistisk_Regration import Logistisk
 
 
 def Search(model,param):
@@ -15,7 +16,7 @@ def Search(model,param):
     estimator=sys,
     param_grid=param,
     n_jobs=-1,
-    scoring="recall",)
+    scoring="roc_auc_ovr_weighted",)
 
     Best.fit(X_train, y_train)
 
@@ -23,10 +24,11 @@ def Search(model,param):
 
 
 if __name__=="__main__":
-    model = randomForest()
+    model = XGBoost()
 
     param_grid={
-            "min_samples_leaf":(3,5,8,10)
+            "clf__scale_pos_weight":(4,5,6)
+
         }
     
     Search(model,param_grid)
@@ -56,7 +58,7 @@ random_state
 n_jobs 
 class_weight
 
-Logoristisk Regration: 
+Logoristisk Regration: (logisticregression__)
 C 
 CLASS_WEIGHT 
 L1_RATIO     
@@ -72,7 +74,5 @@ max_depth
 subsample
 colsample_bytree
 min_child_weight
-scale_pos_weight
-eval_metric
 
 '''

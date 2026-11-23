@@ -50,12 +50,12 @@ def XGBoost():
     # 6. Model
     # ------------------------------------------------------------------
     model = XGBClassifier(
-        n_estimators=500,
-        learning_rate=0.05,
-        max_depth=4,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        min_child_weight=1,
+        n_estimators=250,
+        learning_rate=0.03,
+        max_depth=3,
+        subsample=0.7,
+        colsample_bytree=0.3,
+        min_child_weight=5,
         scale_pos_weight=neg / pos,
         eval_metric="aucpr",
         random_state=42,
@@ -106,7 +106,7 @@ def XGBmodel():
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
     plt.tight_layout()
-    plt.savefig(r"Rent_kode/Resultater/Nr5_confusion_matrix_XGB.png", dpi=300)
+    plt.savefig(r"Rent_kode/test/Nr5_confusion_matrix_XGBT.png", dpi=300)
     plt.show()
 
 

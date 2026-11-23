@@ -13,17 +13,17 @@ def Logistisk():
     C = 0.01
     CLASS_WEIGHT = "balanced"
     L1_RATIO = 0.0          # L2-regularisering
-    SOLVER = "saga"
-    MAX_ITER = 2000
+    SOLVER = "sag"
+    MAX_ITER = 5
     RANDOM_STATE = 42
     TEST_SIZE = 0.3
-    THRESHOLD = 0.5054
+    THRESHOLD = 0.5
 
     FEATURES = [
-        "Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity",
-        "Sex", "Diabetic", "DiffWalking", "AgeCategory",
-        "SleepTime", "BMI", "GenHealth",
-    ]
+    "AgeCategory", "SleepTime", 
+    "BMI", "GenHealth", "Race", "MentalHealth", "Smoking", "AlcoholDrinking", 
+    "Stroke", "PhysicalActivity","Sex","Diabetic", "DiffWalking", "Asthma", 
+    "KidneyDisease", "SkinCancer"]
     
     df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")
     X = df[FEATURES]

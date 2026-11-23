@@ -48,10 +48,10 @@ def Decision_tree():
     decision_tree_classifier = DecisionTreeClassifier(
         class_weight="balanced",   
         max_depth=5,
-        min_samples_leaf=20,
-        min_samples_split=40,
-        criterion="gini",
-        ccp_alpha=0.001,
+        min_samples_leaf=1,
+        min_samples_split=2,
+        criterion="entropy",
+        ccp_alpha=0.0,
         )
 
     # Fit the Decsision Tree Classifier to the training data

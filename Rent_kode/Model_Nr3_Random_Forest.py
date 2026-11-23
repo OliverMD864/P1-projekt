@@ -21,10 +21,9 @@ def randomForest():
 
     #Create random forest classifier
     clfier = RandomForestClassifier(
-        n_estimators=200, 
-
-        min_samples_leaf=5, 
-        min_samples_split=10,
+        n_estimators=350, 
+        min_samples_leaf=50, 
+        min_samples_split=2,
         max_features="sqrt",
         random_state=42, 
         n_jobs=-1, 

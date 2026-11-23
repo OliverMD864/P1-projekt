@@ -5,7 +5,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
+from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay 
 from sklearn.metrics import f1_score, precision_score
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import recall_score
@@ -89,6 +89,7 @@ def model(k):
 
     y_proba = model.predict_proba(X_test)[:, 1]
 
+    
 
     fig, (ax_cm, ax_roc) = plt.subplots(1, 2, figsize=(13, 6))
 
@@ -126,4 +127,4 @@ def model(k):
 
 
 if __name__=="__main__":
-    model(415)
+    model(625)
