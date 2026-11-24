@@ -14,7 +14,7 @@ def Logistisk():
     CLASS_WEIGHT = "balanced"
     L1_RATIO = 0.0          # L2-regularisering
     SOLVER = "sag"
-    MAX_ITER = 5
+    MAX_ITER = 5000
     RANDOM_STATE = 42
     TEST_SIZE = 0.3
     THRESHOLD = 0.5
@@ -54,7 +54,7 @@ def Logistisk():
     accuracy = accuracy_score(y_test, y_pred)
     precision = precision_score(y_test, y_pred)
     
-    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train,precision)
+    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train,precision,X_test)
 
 
 def modelLR():

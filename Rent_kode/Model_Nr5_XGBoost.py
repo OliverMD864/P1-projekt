@@ -80,7 +80,7 @@ def XGBoost():
     recall = recall_score(y_test, y_pred, pos_label=1)
     precision = precision_score(y_test, y_pred)
 
-    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train,precision)
+    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train,precision,X_test)
 
 
 def XGBmodel():
