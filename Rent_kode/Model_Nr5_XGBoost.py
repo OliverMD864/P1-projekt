@@ -106,7 +106,7 @@ def XGBmodel():
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
     plt.tight_layout()
-    plt.savefig(r"Rent_kode/test/Nr5_confusion_matrix_XGBT.png", dpi=300)
+    plt.savefig(r"Rent_kode/Resultater/Nr5_confusion_matrix_XGB.png", dpi=300)
     plt.show()
 
 
