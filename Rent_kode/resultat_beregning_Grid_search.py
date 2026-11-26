@@ -1,6 +1,3 @@
-import numpy as np
-import pandas as pd
-from sklearn.pipeline import Pipeline
 from sklearn.model_selection import GridSearchCV
 from Model_Nr1_KNN import KNN
 from Model_Nr2_Decision_Tree import Decision_tree

@@ -1,13 +1,12 @@
-import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
+from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import (classification_report, confusion_matrix, roc_auc_score, RocCurveDisplay)
+from sklearn.metrics import roc_auc_score
 from xgboost import XGBClassifier
 import matplotlib.pyplot as plt
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
 
 
 
@@ -69,11 +68,13 @@ def XGBoost():
     # 8. Træn modellen 
     # ------------------------------------------------------------------
     pipe.fit(X_train, y_train)
+    
+
+    # ------------------------------------------------------------------
+    # 9. lave variabler til return
+    # ------------------------------------------------------------------
     y_proba = pipe.predict_proba(X_test)[:, 1]
-
-    # Make predictions on the test set
     y_pred = pipe.predict(X_test)
-
     auc = roc_auc_score(y_test, y_proba)
     accuracy = accuracy_score(y_test, y_pred)
     score = f1_score(y_test, y_pred, pos_label=1)

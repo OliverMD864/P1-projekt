@@ -1,9 +1,8 @@
-from pathlib import Path
-from sklearn.metrics import roc_curve, roc_auc_score
+from sklearn.metrics import roc_auc_score
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -14,7 +13,7 @@ def Logistisk():
     CLASS_WEIGHT = "balanced"
     L1_RATIO = 0.0          # L2-regularisering
     SOLVER = "sag"
-    MAX_ITER = 5000
+    MAX_ITER = 500
     RANDOM_STATE = 42
     TEST_SIZE = 0.3
     THRESHOLD = 0.5

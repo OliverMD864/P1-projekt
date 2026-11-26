@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier 
-from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import roc_curve, roc_auc_score
 
 def Decision_tree():

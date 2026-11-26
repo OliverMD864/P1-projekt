@@ -6,10 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay 
-from sklearn.metrics import f1_score, precision_score
-from sklearn.metrics import accuracy_score
-from sklearn.metrics import recall_score
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import f1_score, precision_score, accuracy_score, recall_score, roc_auc_score
 
 def KNN(k):
     # 1. Indlæs data 
