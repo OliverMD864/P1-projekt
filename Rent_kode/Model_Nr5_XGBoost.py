@@ -14,13 +14,13 @@ def XGBoost():
     # ------------------------------------------------------------------
     # 1. Indlæs data
     # ------------------------------------------------------------------
-    df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")          
+    df = pd.read_csv(r"rode kode/heart_2020_cleaned_no_duplicates.csv")          
     TARGET = "HeartDisease"   
 
     # ------------------------------------------------------------------
     # 2. Definér kolonnetyper
     # ------------------------------------------------------------------
-    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","Diabetic", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer"] 
+    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","PhysicalHealth", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer"] 
     numeric_cols = ["AgeCategory", "SleepTime", "BMI", "GenHealth", "Race", "MentalHealth"]
 
     X = df[binary_cols + numeric_cols]
@@ -106,7 +106,7 @@ def XGBmodel():
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
     plt.tight_layout()
-    plt.savefig(r"Rent_kode/Resultater/Nr5_confusion_matrix_XGB.png", dpi=300)
+    #plt.savefig(r"Rent_kode/Resultater/Nr5_confusion_matrix_XGB.png", dpi=300)
     plt.show()
 
 
