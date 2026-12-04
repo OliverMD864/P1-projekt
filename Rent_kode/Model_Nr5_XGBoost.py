@@ -56,7 +56,6 @@ def XGBoost():
         colsample_bytree=0.3,
         min_child_weight=5,
         scale_pos_weight=neg / pos,
-        eval_metric="aucpr",
         random_state=42,
         n_jobs=-1,
         # scale_pos_weight=(y_train == 0).sum() / (y_train == 1).sum(),  # ved ubalance
