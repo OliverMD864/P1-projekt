@@ -1,49 +1,55 @@
+from sklearn.compose import ColumnTransformer
 from sklearn.metrics import roc_auc_score
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 def Logistisk():
     # Indstillinger 
-    C = 0.01
+    C = 0.05
     CLASS_WEIGHT = "balanced"
     L1_RATIO = 0.0          # L2-regularisering
     SOLVER = "sag"
-    MAX_ITER = 500
+    MAX_ITER = 50000
     RANDOM_STATE = 42
     TEST_SIZE = 0.3
     THRESHOLD = 0.5
+    
 
-    FEATURES = [
-    "AgeCategory", "SleepTime", 
-    "BMI", "GenHealth", "Race", "MentalHealth", "Smoking", "AlcoholDrinking", 
-    "Stroke", "PhysicalActivity","Sex","Diabetic", "DiffWalking", "Asthma", 
-    "KidneyDisease", "SkinCancer"]
+    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","PhysicalHealth", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer","Diabetic"] 
+    numeric_cols = ["AgeCategory", "SleepTime", "BMI", "GenHealth", "Race", "MentalHealth"]
     
     df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")
-    X = df[FEATURES]
+
+
+    
+    X = df[binary_cols + numeric_cols]
     y = df["HeartDisease"]
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=TEST_SIZE, stratify=y, random_state=RANDOM_STATE)
     # Skaleringen lærer kun fra træningsdata.
-    model = make_pipeline(
-        StandardScaler(),
-        LogisticRegression(
-            C=C, class_weight=CLASS_WEIGHT, l1_ratio=L1_RATIO,
+    preprocess = ColumnTransformer(
+        transformers=[
+            ("num", StandardScaler(), numeric_cols),
+            ("bin", "passthrough", binary_cols),
+        ])
+
+
+    model = LogisticRegression(
+            C=C, class_weight=CLASS_WEIGHT,l1_ratio=L1_RATIO,
             solver=SOLVER, max_iter=MAX_ITER, random_state=RANDOM_STATE,
-        ),
-    )
-    model.fit(X_train, y_train)
+        )
 
-    probabilities = model.predict_proba(X_test)[:, 1]
-    predictions = (probabilities >= THRESHOLD).astype(int)
+    pipe = Pipeline([("prep", preprocess), ("clf", model)])
+    
+    pipe.fit(X_train, y_train)
 
-    sandsynlighed = model.predict_proba(X_test)[:, 1]
+    sandsynlighed = pipe.predict_proba(X_test)[:, 1]
     y_pred = (sandsynlighed >= THRESHOLD).astype(int)
 
     

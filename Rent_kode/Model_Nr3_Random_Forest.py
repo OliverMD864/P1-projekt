@@ -6,6 +6,8 @@ from sklearn.metrics import roc_auc_score
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 
 def randomForest():
@@ -20,14 +22,16 @@ def randomForest():
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
     #Create random forest classifier
-    clfier = RandomForestClassifier(
+    clfier = make_pipeline(
+        StandardScaler(),
+        RandomForestClassifier(
         n_estimators=350, 
         min_samples_leaf=50, 
         min_samples_split=2,
         max_features="sqrt",
         random_state=42, 
         n_jobs=-1, 
-        class_weight="balanced")
+        class_weight="balanced"))
 
     #Fit the classifier to training data
     clfier.fit(X_train, y_train)
@@ -71,7 +75,7 @@ def RFmodel():
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
     plt.tight_layout()
-    plt.savefig(r"Rent_kode/Resultater/Nr3_confusion_matrix_RF.png", dpi=300)
+    #plt.savefig(r"Rent_kode/Resultater/Nr3_confusion_matrix_RF.png", dpi=300)
     plt.show()
 
 

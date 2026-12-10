@@ -14,13 +14,13 @@ def XGBoost():
     # ------------------------------------------------------------------
     # 1. Indlæs data
     # ------------------------------------------------------------------
-    df = pd.read_csv(r"rode kode/heart_2020_cleaned_no_duplicates.csv")          
+    df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")          
     TARGET = "HeartDisease"   
 
     # ------------------------------------------------------------------
     # 2. Definér kolonnetyper
     # ------------------------------------------------------------------
-    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","PhysicalHealth", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer"] 
+    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","PhysicalHealth", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer","Diabetic"] 
     numeric_cols = ["AgeCategory", "SleepTime", "BMI", "GenHealth", "Race", "MentalHealth"]
 
     X = df[binary_cols + numeric_cols]
@@ -49,12 +49,12 @@ def XGBoost():
     # 6. Model
     # ------------------------------------------------------------------
     model = XGBClassifier(
-        n_estimators=250,
-        learning_rate=0.03,
+        n_estimators=275,
+        learning_rate=0.1,
         max_depth=3,
-        subsample=0.7,
+        subsample=0.9,
         colsample_bytree=0.3,
-        min_child_weight=5,
+        min_child_weight=15,
         scale_pos_weight=neg / pos,
         random_state=42,
         n_jobs=-1,
@@ -106,7 +106,7 @@ def XGBmodel():
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
     plt.tight_layout()
-    #plt.savefig(r"Rent_kode/Resultater/Nr5_confusion_matrix_XGB.png", dpi=300)
+    plt.savefig(r"Rent_kode/Resultater/Nr5_confusion_matrix_XGB.png", dpi=300)
     plt.show()
 
 

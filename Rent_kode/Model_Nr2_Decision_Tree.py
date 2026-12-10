@@ -2,6 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier 
 from sklearn.metrics import roc_curve, roc_auc_score
 
@@ -19,15 +21,10 @@ def Decision_tree():
 
     # 2. Vælg target og features
     target = "HeartDisease"
-    numeric_columns = ["AgeCategory", "SleepTime", 
-    "BMI", "GenHealth", "Race", "MentalHealth"]     # skal skaleres
+    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","PhysicalHealth", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer","Diabetic"] 
+    numeric_cols = ["AgeCategory", "SleepTime", "BMI", "GenHealth", "Race", "MentalHealth"]
 
-    binary_columns = ["Smoking", "AlcoholDrinking", 
-    "Stroke", "PhysicalActivity","Sex","Diabetic", 
-    "DiffWalking", "Asthma", "KidneyDisease", 
-    "SkinCancer"]  # er allerede 0/1 så behøver ikke skallering 
-
-    X = df[numeric_columns + binary_columns]
+    X = df[numeric_cols + binary_cols]
     y = df[target]
 
     X.dropna(inplace=True)
@@ -44,14 +41,16 @@ def Decision_tree():
     '''
 
     # Create a Decision Tree Classifier
-    decision_tree_classifier = DecisionTreeClassifier(
+    decision_tree_classifier = make_pipeline(
+        StandardScaler(),
+        DecisionTreeClassifier(
         class_weight="balanced",   
         max_depth=5,
         min_samples_leaf=1,
         min_samples_split=2,
         criterion="entropy",
         ccp_alpha=0.0,
-        )
+        ))
 
     # Fit the Decsision Tree Classifier to the training data
     decision_tree_classifier.fit(X_train,y_train)
@@ -129,7 +128,7 @@ def Tree_model():
     )
 
     plt.tight_layout()
-    plt.savefig(r"Rent_kode/Resultater/Nr2_confusion_matrix_DT.png", dpi=300)
+    #plt.savefig(r"Rent_kode/Resultater/Nr2_confusion_matrix_DT.png", dpi=300)
     plt.show()
 
 

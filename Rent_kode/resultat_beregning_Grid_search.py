@@ -21,12 +21,11 @@ def Search(model,param):
 
 
 if __name__=="__main__":
-    model = XGBoost()
+    model = Logistisk()
 
     param_grid={
-            "n_estimators":(200,225,250,275,300),
-            "max_depth":(1,3,5,7),
-            "clf__scale_pos_weight":(4,5,6)
+         "penalty": ["l1", "l2", "elasticnet"],
+            
         }
     
     Search(model,param_grid)
