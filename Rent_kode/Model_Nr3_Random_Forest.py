@@ -1,3 +1,4 @@
+from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import ConfusionMatrixDisplay
@@ -6,7 +7,7 @@ from sklearn.metrics import roc_auc_score
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, precision_score, recall_score
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
@@ -14,31 +15,43 @@ def randomForest():
     #Read data
     df = pd.read_csv(r"Rent_kode/Heart_Disease_Binary_Data.csv")
 
+    binary_cols = ["Smoking", "AlcoholDrinking", "Stroke", "PhysicalActivity","Sex","PhysicalHealth", "DiffWalking", "Asthma", "KidneyDisease", "SkinCancer","Diabetic"] 
+    numeric_cols = ["AgeCategory", "SleepTime", "BMI", "GenHealth", "Race", "MentalHealth"]
+
+
+
     #Definérer data
-    X = df.drop(columns=["HeartDisease"]).values
-    y = df["HeartDisease"].values
+    X = df[binary_cols + numeric_cols]
+    y = df["HeartDisease"]
 
     # Split data into training and test
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
+    preprocess = ColumnTransformer(
+            transformers=[
+                ("num", StandardScaler(), numeric_cols),
+                ("bin", "passthrough", binary_cols),
+            ])
+    
+
     #Create random forest classifier
-    clfier = make_pipeline(
-        StandardScaler(),
-        RandomForestClassifier(
-        n_estimators=350, 
-        min_samples_leaf=50, 
+    clfier = RandomForestClassifier(
+        n_estimators=550, 
+        min_samples_leaf=45, 
         min_samples_split=2,
         max_features="sqrt",
         random_state=42, 
         n_jobs=-1, 
-        class_weight="balanced"))
+        class_weight="balanced")
+
+    pipe = Pipeline([("prep", preprocess), ("clf", clfier)])
 
     #Fit the classifier to training data
-    clfier.fit(X_train, y_train)
+    pipe.fit(X_train, y_train)
 
     # 4. Lav forudsigelser
-    y_pred = clfier.predict(X_test)
-    y_pred_proba = clfier.predict_proba(X_test)[:, 1] 
+    y_pred = pipe.predict(X_test)
+    y_pred_proba = pipe.predict_proba(X_test)[:, 1] 
 
 
     auc = roc_auc_score(y_test, y_pred_proba)
@@ -47,7 +60,7 @@ def randomForest():
     recall = recall_score(y_test, y_pred, pos_label=1)
     precision = precision_score(y_test, y_pred)
 
-    return(y_pred,y_test,auc,accuracy,score,recall,clfier,X_train,y_train,precision,X_test)
+    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train,precision,X_test)
 
 
 def RFmodel():
@@ -75,7 +88,7 @@ def RFmodel():
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
     plt.tight_layout()
-    #plt.savefig(r"Rent_kode/Resultater/Nr3_confusion_matrix_RF.png", dpi=300)
+    plt.savefig(r"Rent_kode/Resultater/Nr3_confusion_matrix_RF.png", dpi=300)
     plt.show()
 
 

@@ -7,13 +7,17 @@ from Model_Nr4_Logistisk_Regration import Logistisk
 
 
 def Search(model,param):
-    sys, X_train, y_train = model[6], model[7], model[8]
+    estimator, X_train, y_train = model[6], model[7], model[8]
+
+    #estimator.set_params(randomforestclassifier__n_jobs=-1)
+
 
     Best = GridSearchCV(
-    estimator=sys,
+    estimator=estimator,
     param_grid=param,
     n_jobs=-1,
-    scoring="roc_auc_ovr_weighted",)
+    scoring="roc_auc_ovr_weighted",
+    verbose=2,)
 
     Best.fit(X_train, y_train)
 
@@ -21,13 +25,11 @@ def Search(model,param):
 
 
 if __name__=="__main__":
-    model = Logistisk()
+    model = KNN(625)
 
-    param_grid={
-         "penalty": ["l1", "l2", "elasticnet"],
-            
-        }
-    
+    param_grid = {
+    "kneighborsclassifier__n_neighbors": [5, 10, 15, 20,600,625,650,700],
+}
     Search(model,param_grid)
 
 

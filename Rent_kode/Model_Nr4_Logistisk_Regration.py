@@ -59,7 +59,7 @@ def Logistisk():
     accuracy = accuracy_score(y_test, y_pred)
     precision = precision_score(y_test, y_pred)
     
-    return(y_pred,y_test,auc,accuracy,score,recall,model,X_train,y_train,precision,X_test)
+    return(y_pred,y_test,auc,accuracy,score,recall,pipe,X_train,y_train,precision,X_test)
 
 
 def modelLR():

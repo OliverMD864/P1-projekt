@@ -27,7 +27,7 @@ def main():
         roc_auc = auc(fpr, tpr)
 
         plt.plot(fpr, tpr, color=color, lw=2,
-                 label=f"{name} (AUC = {roc_auc:.3f})")
+                 label=f"{name} (AUC = {auc_val:.3f})")
 
     plt.plot([0, 1], [0, 1], "k--", lw=1, label="Random guess")
 
