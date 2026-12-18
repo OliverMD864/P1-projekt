@@ -49,13 +49,15 @@ def XGBoost():
     # 6. Model
     # ------------------------------------------------------------------
     model = XGBClassifier(
-        #n_estimators=275,
-        #learning_rate=0.1,
-        #max_depth=3,
-        #subsample=0.9,
-        #colsample_bytree=0.3,
-        #min_child_weight=15,
-        #scale_pos_weight=neg / pos,
+        n_estimators=766,
+        learning_rate=0.04,
+        reg_lambda=19.0,
+        max_depth=5,
+        subsample=0.84,
+        colsample_bytree=0.61,
+        gamma=4.86,
+        min_child_weight=12,
+        scale_pos_weight=neg / pos,
         random_state=42,
         n_jobs=-1,
         # scale_pos_weight=(y_train == 0).sum() / (y_train == 1).sum(),  # ved ubalance

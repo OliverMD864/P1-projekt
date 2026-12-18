@@ -13,7 +13,7 @@ def Logistisk():
     C = 0.05
     CLASS_WEIGHT = "balanced"
     L1_RATIO = 0.0          # L2-regularisering
-    SOLVER = "sag"
+    SOLVER = "saga"
     MAX_ITER = 50000
     RANDOM_STATE = 42
     TEST_SIZE = 0.3
@@ -41,8 +41,8 @@ def Logistisk():
 
 
     model = LogisticRegression(
-            #C=C, class_weight=CLASS_WEIGHT,l1_ratio=L1_RATIO,
-            #solver=SOLVER, max_iter=MAX_ITER, random_state=RANDOM_STATE,
+            C=C, class_weight=CLASS_WEIGHT,l1_ratio=L1_RATIO,
+            solver=SOLVER, max_iter=MAX_ITER, random_state=RANDOM_STATE,
         )
 
     pipe = Pipeline([("prep", preprocess), ("clf", model)])

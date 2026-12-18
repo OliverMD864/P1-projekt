@@ -25,11 +25,14 @@ def Search(model,param):
 
 
 if __name__=="__main__":
-    model = randomForest()
+    model = Logistisk()
 
     param_grid = {
     
-    "clf__min_samples_split": [85,90,95],
+    "clf__C": [0.0, 0.01, 0.03, 0.05],
+    "clf__class_weight": ["balanced", None],
+    "clf__solver": ["sag", "saga", "lbfgs"],
+    
     }
     Search(model,param_grid)
 

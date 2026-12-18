@@ -8,7 +8,7 @@ from Model_Nr5_XGBoost import XGBoost
 
 def main(): 
     results = {
-        "KNN":                 (KNN(625),       "tab:blue"),
+        "KNN":                 (KNN(640),       "tab:blue"),
         "Decision Tree":       (Decision_tree(), "tab:orange"),
         "Random Forest":       (randomForest(),  "tab:green"),
         "Logistic Regression": (Logistisk(),     "tab:red"),
