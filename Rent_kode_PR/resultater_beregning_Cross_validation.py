@@ -24,7 +24,7 @@ def main():
 
     for name, result in results.items():
         (y_pred, y_test, auc_val, accuracy, score, recall,
-         model, X_train, y_train, precision, X_test) = result
+         model, X_train, y_train, precision, X_test, Pr_score) = result
 
         cv_scores = cross_val_score(
             model, X_train, y_train, cv=cv, scoring="roc_auc", n_jobs=-1

@@ -39,7 +39,7 @@ def main():
     plt.legend(loc="lower right")
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig(r"Rent_kode/Resultater/Alle_ROC_curver.png", dpi=300)
+    plt.savefig(r"Rent_kode_PR/Resultater/Alle_ROC_curver.png", dpi=300)
 
     plt.show()
 
