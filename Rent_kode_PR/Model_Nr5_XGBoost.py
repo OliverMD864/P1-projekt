@@ -104,7 +104,7 @@ def XGBmodel():
     
     plt.title(f"Confusion matrix  – XGBoost  og HeartDisease\n"
         f"Accuracy: {accuracy:.1%} | F1: {score:.1%} | precision: {precision:.1%} \n"
-        f"Recall: {recall:.1%} | Roc: {auc:.1%} | Precision-Recall AUC: {pr:.1%}")
+        f"Recall: {recall:.1%} | Roc: {auc:.1%} | AP: {pr:.1%}")
     
     plt.xlabel("Forudsagt kategori")
     plt.ylabel("Faktisk kategori")
